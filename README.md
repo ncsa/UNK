@@ -128,6 +128,24 @@ are processed to sound like SNES samples. Your own recordings can replace any of
 .venv/bin/python make_sounds.py --import ~/Downloads/Punch.mp3 hit_heavy
 ```
 
+## Demo clips (shot.py)
+
+`shot.py` renders a short clip of whatever you describe into `Shots/`, with sound:
+
+```bash
+.venv/bin/python shot.py "Danny's special move"        # -> Shots/dannys-special-move.mp4
+.venv/bin/python shot.py "Tonian fighting Doro" "title screen" "Doro doing a combo breaker"
+.venv/bin/python shot.py "Tonian's hurricane kick against Kengore for 3 seconds" --size 1920x1080
+```
+
+It understands the title screen, high scores, select screen, `<fighter> fighting <fighter> [in
+<arena>]`, a fighter's special move (or specials, or one by name), a combo and a combo breaker;
+`python shot.py --help` lists them all. Move clips start with the fight already under way and end just
+after the move. It runs the game in Chrome without a window and renders it frame by frame at a smooth
+60 fps, then mixes the sound from the game's own files: about a minute per 10 seconds of clip
+(`--fps 30` is quicker). It needs Google Chrome, plus Playwright and imageio-ffmpeg from
+`requirements.txt`. Nothing it plays is saved to the high scores.
+
 ## Project layout
 
 | Path | What it is |
@@ -137,6 +155,7 @@ are processed to sound like SNES samples. Your own recordings can replace any of
 | `add_character.py` | Builds a fighter from a photo and a description |
 | `add_campaign.py` | Builds a campaign level for a fighter |
 | `make_sounds.py` | Generates the sound effects and announcer |
+| `shot.py` | Renders short demo clips of the game into `Shots/` |
 | `Characters/<Name>/` | Each fighter's sources: photo, description, arena, music, cached frames, campaign |
 | `build/` | Built sprite sheets, arenas and campaign levels (committed; this is what is served) |
 | `Sounds/` | Sound effects and announcer lines |

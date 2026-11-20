@@ -4,3 +4,6 @@
 google-genai
 numpy
 scipy
+# shot.py: records demo videos in Chrome and encodes them
+playwright
+imageio-ffmpeg

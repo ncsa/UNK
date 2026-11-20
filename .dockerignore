@@ -26,6 +26,10 @@ SplastScreen.jpeg
 add_character.py
 add_campaign.py
 make_sounds.py
+shot.py
+demo.txt
+demo.mp4
+Shots/
 check_gemini.py
 requirements.txt
 

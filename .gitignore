@@ -10,3 +10,6 @@ CharacterRequests
 .claude
 __pycache__
 .DS_Store
+# shot.py's clips
+Shots/
+/demo.mp4
